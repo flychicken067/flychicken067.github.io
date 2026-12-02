@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0806">
+  <meta name="description" content="3D 暗室活古籍交互彩蛋：全屏 Three.js 精装书架、弯曲翻页与轮廓绕流。">
+  <title>3D 展柜 · SOPHON PRESS — Ivan</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/codex.css">
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="codex-gl" aria-label="3D 活古籍暗室书桌交互场景"></canvas>
+  <header class="hud-top">
+    <a class="hud-brand" href="/codex/">← 返回智子第一站</a>
+    <div class="hud-title-wrap">
+      <span class="hud-kicker">3D GALLERY EDITION · OPTIONAL MODE</span>
+      <h1 id="hud-vol-title">AI 降临后的人类学习手册</h1>
+    </div>
+    <a class="hud-link" href="/sample/">样本 Ivan ↗</a>
+  </header>
+  <div class="hud-hover-caption" id="hud-caption" aria-live="polite">悬停 3D 精装古书查看卷宗 · 点击任意一卷展卷细读</div>
+  <aside class="hud-citation-drawer" id="hud-citation-drawer" hidden>
+    <div class="drawer-head"><span id="drawer-kicker">PRIMARY SOURCES</span><button type="button" id="btn-close-drawer" aria-label="关闭">✕</button></div>
+    <h2 id="drawer-title"></h2>
+    <p id="drawer-body"></p>
+    <div class="drawer-links" id="drawer-links"></div>
+  </aside>
+  <nav class="hud-dock" aria-label="古籍控制栏">
+    <button type="button" id="btn-prev">← 上一卷</button>
+    <button type="button" id="btn-shelf">书架 Shelf</button>
+    <button type="button" id="btn-turn">翻页 Turn</button>
+    <button type="button" id="btn-next">下一卷 →</button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" id="btn-contours" aria-pressed="false">轮廓 Contours</button>
+    <button type="button" id="btn-pause" aria-pressed="false">暂停</button>
+    <button type="button" id="btn-sound" aria-pressed="true">音效开</button>
+    <button type="button" id="btn-cite">一手出处</button>
+  </nav>
+  <script type="module" src="/codex.js"></script>
+</body>
+</html>

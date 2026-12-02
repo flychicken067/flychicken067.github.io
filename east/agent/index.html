@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Agent 部署与验证链案例：服务端可信资料注入、沙箱路径隔离、写文件前挂起人工审批、本地环境自检 MCP 与未验证边界。">
+<meta name="theme-color" content="#faf9f5">
+<title>Agent 部署与验证链 · 案例 — Ivan</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hackertube-case.css">
+</head>
+<body class="ht-case">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="ht-nav">
+  <a class="ht-back" href="/">← Ivan 个人站</a>
+  <nav aria-label="案例章节">
+    <a href="#problem">问题</a>
+    <a href="#chain">验证链机制</a>
+    <a href="#evidence">真实首跑</a>
+    <a href="#mcp">本地自检 MCP</a>
+    <a href="#boundary">未验证边界</a>
+  </nav>
+</header>
+<main id="main">
+  <header class="ht-hero">
+    <p class="ht-kicker">CASE 02 / 企业与本机 Agent 实践</p>
+    <h1>Agent 部署与验证链</h1>
+    <p class="ht-lede">如果说 HackerTube 个人版验证了「一个人如何用 Agent 快速做出工具」，这组工作处理的是它的下一道关口：当模型接上真实文件与业务流程，怎样管住越权风险、留下可复查的证据，并把最终确认权留在人手里。</p>
+    <p class="ht-boundary" role="note">边界：本页只记录自有 Harness 原型、本机真实运行样本与本地 MCP 工具链；当前真实运行样本仍少，<strong>不</strong>声称“Agent 已在企业生产环境大规模稳定落地”，也不展示任何未授权企业内部数据。</p>
+    <div class="ht-hero-links">
+      <a class="ht-button" href="/self-test/">体验延伸工具：本地环境自检 MCP →</a>
+      <a href="/east/harness/">查看 Harness UI 交互规范 →</a>
+      <a href="/hackertube/">对比案例 01：HackerTube 个人版 →</a>
+      <a href="/east/journey/">我的来路 →</a>
+    </div>
+  </header>
+
+  <section class="ht-section" id="problem" aria-labelledby="problem-title">
+    <p class="ht-index">01 / 问题</p>
+    <h2 id="problem-title">AI 可以生成，不能替人接凌晨三点的电话</h2>
+    <div class="ht-body">
+      <p>在推进企业 AI 工作台与自动化流程时，我反复遇到同一个断层：演示时大家惊叹模型“什么都能答”，真正要接入内部资料或写回业务文件时，团队立刻停下来——因为没有人知道：</p>
+      <ul>
+        <li>模型看到的究竟是哪一版可信资料，还是前端被篡改过的片段？</li>
+        <li>它调用工具写文件时，会不会越出目录、跟随符号链接或静默覆盖旧文件？</li>
+        <li>出了错回头追查时，能不能还原当时的输入、引用版本、工具调用和是谁点了放行？</li>
+      </ul>
+      <blockquote>
+        <p>Agent 的核心不是“完全自主”，而是组织可以依据证据逐步放权。</p>
+      </blockquote>
+      <p>这一点在 2026 年 11 月的外部实测中也得到了直接印证：在评估 240 个真实外包项目的远程劳动力指数（RLI）里，即便头部模型通过率升至 41.3%，研究机构尝试<strong>用另一个 AI 自动充当验收评审仍然彻底失败</strong>——因为 AI 评审极易被表面工整、内部文件损坏或跨视图矛盾的半成品骗过（详见 <a href="/signals/#rli">《1993 对照记 · 刻度 01》</a>）。最终专业验收与放行，依然必须握在具体的人手里。</p>
+      <p class="ht-source">依据：2026 年企业 AI 交付复盘、本站公开笔记《写作与问责》及 Scale Labs / CAIS RLI 评测方法论说明。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="chain" aria-labelledby="chain-title">
+    <p class="ht-index">02 / 验证链机制</p>
+    <h2 id="chain-title">把一次任务拆成四道受控关卡</h2>
+    <div class="ht-body">
+      <p>在本站配套的 <code>runtime/</code> 执行服务中，模型不再直接裸跑脚本，而是被放进一条四段式验证链：</p>
+      <div class="ht-compare">
+        <article class="ht-card">
+          <span class="ht-card-tag">GATE 01 · 输入防伪</span>
+          <h3>服务端注入可信资料与版本哈希</h3>
+          <p>客户端只能提交资料 ID（最多 10 份）；服务端自行读取可信正文并记录 12 位 SHA-256 版本号，忽略客户端伪造的正文载荷。</p>
+        </article>
+        <article class="ht-card">
+          <span class="ht-card-tag">GATE 02 · 沙箱隔离</span>
+          <h3>路径封锁、禁符号链接与禁止覆盖</h3>
+          <p>工具层拒绝 <code>..</code> 越界、绝对路径、隐藏文件与符号链接逃逸；只允许在当前会话工作区新建产物，禁止静默覆写已有文件。</p>
+        </article>
+        <article class="ht-card">
+          <span class="ht-card-tag">GATE 03 · 人工审批</span>
+          <h3>写盘前强制挂起，拒绝则零副作用</h3>
+          <p>模型发起 <code>write_file</code> 时执行循环立即暂停，向前端展示完整拟写内容与字节数；未获人工点击批准前绝不落盘。</p>
+        </article>
+        <article class="ht-card">
+          <span class="ht-card-tag">GATE 04 · 留痕与限流</span>
+          <h3>同源保护、原子并发名额与会话恢复</h3>
+          <p>阻断跨站调用，原子占用单会话与全局并发名额；每次任务持久化项目归属、资料引用与成功写入事件，服务重启后可原样复查。</p>
+        </article>
+      </div>
+      <p class="ht-source">依据：<code>runtime/harness.mjs</code>、<code>runtime/server.mjs</code> 及 15 项服务端沙箱与并发回归测试。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="evidence" aria-labelledby="evidence-title">
+    <p class="ht-index">03 / 真实首跑与拦截记录</p>
+    <h2 id="evidence-title">本机联调实测：放行与急停都能留痕</h2>
+    <div class="ht-body">
+      <p>2026 年 10 月 27 日，使用本机已登录的 Codex CLI（<code>0.147.0</code>，关闭内置 shell 旁路，强制走结构化 JSON 协议）完成了真实模型端到端验收：</p>
+      <dl class="ht-facts">
+        <div><dt>读取与问答链路</dt><dd>会话 <code>0cfaf6b2</code>：模型请求 <code>read_file</code> 读取项目清单 CSV 并完成核对回答，耗时约 34.8 秒。</dd></div>
+        <div><dt>人工审批写盘链路</dt><dd>同一会话请求写入 <code>首跑说明.txt</code>（34 字节），前端挂起预览；人工点击允许后落盘并回传结果，全流程约 43.1 秒。</dd></div>
+        <div><dt>中途急停测试</dt><dd>会话 <code>ff23aab9</code>：启动真实任务后点击停止，0.4 秒终止，状态记为 <code>stopped</code>，工作区零残留产物。</dd></div>
+        <div><dt>公私隔离结构</dt><dd>运行态会话存于本机私有 <code>.harness-state/</code>，不随静态发布包上传公网；模型凭据不进入前端。</dd></div>
+      </dl>
+      <p class="ht-source">依据：2026-10-27 本机 Harness 运行版验收记录与浏览器窄屏（390px）/ 深色模式实测。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="mcp" aria-labelledby="mcp-title">
+    <p class="ht-index">04 / 延伸实践：本地环境自检 MCP</p>
+    <h2 id="mcp-title">不替未知打勾的 18 项连通与持续性核查</h2>
+    <div class="ht-body">
+      <p>同一套“证据分层”思路也落在了公开工具 <a href="/self-test/">Claude 使用环境自检向导与本地 MCP</a> 上：不再让用户在网页上手填长表或把环境信息上传给第三方网站，而是提供标准 <code>stdio</code> 本地 MCP 包（8 个工具），由用户自己的 Agent 在本机运行并生成私有报告。</p>
+      <ul>
+        <li><strong>严格区分三种来源：</strong>把「工具探针实测」「本人确认回答」与「尚未验证（unknown）」明确分开展示，缺证据绝不自动折算成“通过”。</li>
+        <li><strong>最小探针边界：</strong>网络检查仅对官方公开入口发无凭据 HEAD 请求，不读取本机代理配置、不采集出口 IP、不自动消耗模型额度（仅在用户显式确认时最多触发一次单轮探测）。</li>
+        <li><strong>阻塞项优先：</strong>后续行动建议按“已确认失败的阻塞项 → 待补齐的关键检查”自动排序，避免被次要配置分散注意力。</li>
+      </ul>
+      <p class="ht-mini-links">
+        <a href="/self-test/">打开站内自检接入页 →</a>
+        <a href="/self-test/guide.html">打开分步引导版 →</a>
+      </p>
+      <p class="ht-source">依据：2026-10-31 本地 MCP 交付记录与 <code>self-test-guide.test.mjs</code> 状态机测试。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="boundary" aria-labelledby="boundary-title">
+    <p class="ht-index">05 / 未验证边界</p>
+    <h2 id="boundary-title">写清楚做到了哪一步，也写清楚还差什么</h2>
+    <div class="ht-body">
+      <ul>
+        <li><strong>供应商覆盖边界：</strong>端到端真实调用目前只在本机 Codex CLI 上跑通验收；OpenAI 兼容流与 Anthropic 流已完成协议分片与断流夹具测试，尚未接真实商用密钥做长期压测。</li>
+        <li><strong>工具能力边界：</strong>当前沙箱仅开放受控工作区内的文本读取与审批后新建，未开放宿主机任意命令执行、联网抓取或原位修改。</li>
+        <li><strong>样本规模边界：</strong>现有记录证明了验证链机制跑通，但还不构成“已在多团队高频生产稳定运行”的统计证据。</li>
+      </ul>
+      <div class="ht-product-card">
+        <p class="ht-product-label">对照查看个人站完整闭环</p>
+        <p>两个案例一轻一重：HackerTube 个人版展示个体用 Agent 从想法到公网上线的速度，Agent 部署与验证链展示进入严肃工作流所需的约束与问责机制。</p>
+        <p class="ht-mini-links">
+          <a href="/hackertube/">案例 01：HackerTube 个人版 →</a>
+          <a href="/karpathy/">参照：Andrej Karpathy →</a>
+          <a href="/ai-map/">参照：曾鸣原文地图 →</a>
+          <a href="/east/journey/">来路：从河北村庄到 AI 现场 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ht-footer">
+  <p>原型、真实首跑与规模化结果严格分开记录；私有会话与内部数据不进入公开站。</p>
+  <a href="/">返回个人站</a>
+</footer>
+</body>
+</html>

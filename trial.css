@@ -1,0 +1,376 @@
+/**
+ * [INPUT]: 无外部 CSS 依赖，服务于 /trial/ 游戏级全视口《第 184 号文明 · 智子互动大片》
+ * [OUTPUT]: 提供 5 幕电影剧照平滑叠化、Ken Burns 缓推、底部电影字幕区（不遮挡主体人物与三日奇观）与黑卡归档样式
+ * [POS]: public/ 下的 /trial/ 电影级视觉层
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+:root {
+  --bg: #050507;
+  --ink: #f5f2ea;
+  --muted: rgba(245, 242, 234, 0.74);
+  --subtle: rgba(245, 242, 234, 0.46);
+  --line: rgba(245, 242, 234, 0.16);
+  --line-strong: rgba(245, 242, 234, 0.42);
+  --gold: #e6b86a;
+  --danger: #eb664f;
+  --safe: #72cca2;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --mono: "SF Mono", "Menlo", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Full-bleed 5-plate Cinema Backdrop with Ken Burns drift + Mouse Parallax */
+.cine-backdrop {
+  position: fixed;
+  inset: -24px;
+  z-index: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cine-plate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+  pointer-events: none;
+}
+
+.cine-plate.is-active {
+  opacity: 1;
+}
+
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.10) translate3d(-1.2%, -0.8%, 0); }
+}
+
+.cine-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  display: block;
+}
+
+.cine-plate.is-active img {
+  animation: kenBurnsSlow 22s ease-out forwards;
+}
+
+.cine-plate[data-plate="s5"] img {
+  filter: brightness(1.38) contrast(1.06);
+}
+
+/* Reactive consequence screen flash (Act 2 & Act 3) */
+.cine-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.cine-flash.is-alert {
+  background: radial-gradient(circle at center, rgba(235, 102, 79, 0.04) 35%, rgba(235, 102, 79, 0.34) 100%);
+  opacity: 1;
+}
+
+.cine-flash.is-warm {
+  background: radial-gradient(circle at center, rgba(114, 204, 162, 0.05) 35%, rgba(114, 204, 162, 0.22) 100%);
+  opacity: 1;
+}
+
+.cine-quote-sub {
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--muted);
+  max-width: 700px;
+  margin: -10px 0 22px;
+}
+
+/* Bottom-heavy cinema scrim: keeps upper 62% of the film frame completely unobstructed */
+.cine-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5, 5, 7, 0.68) 0%, rgba(5, 5, 7, 0.08) 22%, rgba(5, 5, 7, 0.10) 50%, rgba(5, 5, 7, 0.86) 80%, rgba(5, 5, 7, 0.96) 100%);
+  pointer-events: none;
+}
+
+.cine-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  pointer-events: none;
+}
+
+/* Minimal Cinema Top Bar */
+.cine-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+
+.cine-back {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cine-back:hover { color: var(--ink); }
+
+.cine-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cine-signal {
+  color: var(--gold);
+}
+
+.cine-sound {
+  background: rgba(5, 5, 7, 0.45);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 6px 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.cine-sound:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* Bottom-Anchored Cinema Dialogue & Action Stage */
+.cine-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  padding: 0 36px 46px;
+  display: flex;
+  justify-content: center;
+}
+
+.cine-dock {
+  width: 100%;
+  max-width: 820px;
+}
+
+@keyframes cineRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cine-rise {
+  animation: cineRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cine-kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.cine-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+  margin-bottom: 14px;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
+}
+
+.cine-line {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.3vw, 25px);
+  line-height: 1.62;
+  color: var(--ink);
+  max-width: 720px;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+}
+
+.cine-line strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Sleek inline telemetry strip during 12-cycle run */
+.cine-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+  align-items: baseline;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+}
+
+.cine-stat small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--subtle);
+  margin-bottom: 2px;
+}
+
+.cine-stat strong {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.cine-stat strong.is-up { color: var(--safe); }
+.cine-stat strong.is-hot { color: var(--gold); }
+.cine-stat strong.is-crash { color: var(--danger); }
+
+/* Understated cinema action triggers */
+.cine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: center;
+}
+
+.cine-btn {
+  background: rgba(12, 12, 16, 0.62);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  padding: 11px 22px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cine-btn:hover {
+  background: rgba(230, 184, 106, 0.16);
+  border-color: var(--gold);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cine-btn.is-danger {
+  border-color: rgba(235, 102, 79, 0.72);
+  color: #ffc2b6;
+}
+
+.cine-btn.is-danger:hover {
+  background: rgba(235, 102, 79, 0.22);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.cine-btn.is-ghost {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 8px 0;
+  backdrop-filter: none;
+}
+
+/* Specimen Archive Card */
+.cine-card {
+  background: rgba(8, 8, 12, 0.84);
+  border: 1px solid var(--line-strong);
+  padding: 28px 30px 24px;
+  backdrop-filter: blur(14px);
+}
+
+.cine-card-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.cine-card h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.cine-card p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.cine-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  font-family: var(--mono);
+}
+
+.cine-card-grid span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--subtle);
+  margin-bottom: 3px;
+}
+
+.cine-card-grid strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .cine-hud { padding: 18px 20px; }
+  .cine-stage { padding: 0 20px 28px; }
+  .cine-card-grid { grid-template-columns: 1fr; }
+}

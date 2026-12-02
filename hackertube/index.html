@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HackerTube 个人版案例：问题、原始要求、核对、遗漏、修改与最终产品。只写可核对的过程，不写成已验证的教育效果。">
+<meta name="theme-color" content="#faf9f5">
+<title>HackerTube 个人版 · 案例 — Ivan</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hackertube-case.css">
+</head>
+<body class="ht-case">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="ht-nav">
+  <a class="ht-back" href="/">← Ivan 个人站</a>
+  <nav aria-label="案例章节">
+    <a href="#problem">问题</a>
+    <a href="#ask">原始要求</a>
+    <a href="#verify">核对</a>
+    <a href="#gap">遗漏</a>
+    <a href="#change">修改</a>
+    <a href="#product">最终产品</a>
+  </nav>
+</header>
+<main id="main">
+  <header class="ht-hero">
+    <p class="ht-kicker">CASE / 行动</p>
+    <h1>HackerTube 个人版</h1>
+    <p class="ht-lede">从自己的观看问题出发，提出要求、核对公开数据、发现遗漏、继续修改，最后把产品真正放到公网上。</p>
+    <p class="ht-boundary" role="note">边界：这是个人站里的作品案例，记录可核对的过程。本页<strong>不</strong>声称它已验证教育效果或社区需求。</p>
+    <div class="ht-hero-links">
+      <a class="ht-button" href="https://flychicken067.github.io/hackertube-personal/" target="_blank" rel="noopener noreferrer">打开线上产品 ↗</a>
+      <a href="/karpathy/">Karpathy 站内参照 →</a>
+      <a href="/ai-map/">曾鸣原文地图 →</a>
+      <a href="/east/journey/">我的来路 →</a>
+      <a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">Karpathy 原文 ↗</a>
+    </div>
+  </header>
+
+  <section class="ht-section" id="problem" aria-labelledby="problem-title">
+    <p class="ht-index">01 / 问题</p>
+    <h2 id="problem-title">为什么要做个人版</h2>
+    <div class="ht-body">
+      <p>Karpathy 在公开文章里写过自己的起点：打开 YouTube，看到的是算法堆出来的推荐墙，并不适合自己；于是用 Hacker News 评论里被人推荐过的视频，做成 <a href="https://hackertube.org/" target="_blank" rel="noopener noreferrer">HackerTube</a>，并把数据导出公开，方便别人用 agent 做自己的版本。</p>
+      <p>Ivan 接手时要解决的，不是再做一个名人站，而是：</p>
+      <blockquote>
+        <p>我想做一个我自己的版本，数据一样，推荐按我自己的观看行为走。</p>
+      </blockquote>
+      <p class="ht-source">依据：会话里 Ivan 原始需求「背景」段；Karpathy 原文 <a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">HackerTube</a>（约 2 小时从想法到上线，并提供数据导出）。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="ask" aria-labelledby="ask-title">
+    <p class="ht-index">02 / 原始要求</p>
+    <h2 id="ask-title">Ivan 当时怎么提要求</h2>
+    <div class="ht-body">
+      <p>下面摘自会话开头交给 Codex 的原始说明，尽量保留原句：</p>
+      <ul class="ht-ask-list">
+        <li>分阶段做，每个阶段结束后停下来……等我回复「继续」再往下。</li>
+        <li>不要原样复制 hackertube.org 的前端代码、样式和文案，界面自己重新设计和实现。</li>
+        <li>只使用站点公开提供的导出数据。不要爬取、不要绕过任何限制。</li>
+        <li>站点不托管视频本体，播放使用 YouTube 嵌入（建议 youtube-nocookie.com 域名）。</li>
+        <li>推荐算法……只用浏览器本地存储（localStorage）里的观看、点赞、话题偏好，加上「被几个不同的人推荐」的数量来排序，不需要账号。</li>
+        <li>页脚注明：数据来源于 Hacker News 评论，参考了 HackerTube，并链接过去。</li>
+        <li>部署前先问：只在本机用，还是要放到公网；有没有域名和服务器。</li>
+      </ul>
+      <p>后来他又补了内容方向（会话原句）：「那 ui 和他做一样的？另外我个人要看的除了他的数据目前就是 karpathy 的视频」「新增一个数据源，且前端一模一样」。执行时约定为：视觉和交互尽量贴近公开页，但代码仍重新实现、不复制对方源码。</p>
+      <p class="ht-source">依据：会话 001 原始需求全文；会话 053 / 056 用户补充。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="verify" aria-labelledby="verify-title">
+    <p class="ht-index">03 / 核对</p>
+    <h2 id="verify-title">先核对公开数据，再动手</h2>
+    <div class="ht-body">
+      <p>阶段 1 只做数据核查：从官方 <a href="https://hackertube.org/data" target="_blank" rel="noopener noreferrer">数据页</a> 下载导出包，核对数目、字段、许可，不改用第三方镜像。</p>
+      <dl class="ht-facts">
+        <div><dt>视频</dt><dd>6,454</dd></div>
+        <div><dt>话题</dt><dd>150</dd></div>
+        <div><dt>许可</dt><dd>ODC-By 1.0；需署名 HackerTube 与 open-index/hacker-news</dd></div>
+        <div><dt>导出边界</dt><dd>YouTube 时长、发布日期、播放量等不在导出里</dd></div>
+      </dl>
+      <p>阶段 4 本地验收记录过：首页排序会因点赞改变；搜索、播放、收藏、历史、设置可用；手机与电脑宽度检查过。阶段 5 在 Ivan 明确说「可以的，完成上线吧 / 上线吧」后，才发到 GitHub Pages。</p>
+      <p class="ht-source">依据：会话阶段 1 完成总结；阶段 4 / 5 汇报与用户授权上线。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="gap" aria-labelledby="gap-title">
+    <p class="ht-index">04 / 遗漏</p>
+    <h2 id="gap-title">核对之后，漏了什么</h2>
+    <div class="ht-body">
+      <p>上线后的几处遗漏，都来自实际核对，而不是事后包装：</p>
+      <ul>
+        <li><strong>Karpathy 内容不全：</strong>专区起初只有官方频道 17 条；Ivan 指出「少了他个人播客的那些」。根因是漏了其个人官网单独列出的 20 条 featured talks（含 Dwarkesh、No Priors、Lex Fridman、Robot Brains 等）。补齐后专区为 37 条。范围仍是「官方频道 + 官网推荐」，不含全网转载剪辑。</li>
+        <li><strong>元数据缺失：</strong>公开导出没有时长等字段；补齐 6,454 条的时长、发布时间、播放量等需要 YouTube API Key，曾阻塞到密钥就绪后才完成。</li>
+        <li><strong>时长边界：</strong>有视频时长含「天」，转换未识别，导致 Longs / 时长筛选漏项，后来补了失败测试再修。</li>
+        <li><strong>缓存：</strong>线上数据已是 37 条时，浏览器仍显示旧的 17 条，属于发布后缓存问题，随后加了刷新修正。</li>
+      </ul>
+      <p class="ht-boundary">尚未写成结论的部分：是否改善了学习效果、是否形成社区需求——会话里没有验证材料，此处保持空白，不推断。</p>
+      <p class="ht-source">依据：会话 155–168；后续元数据与时长边界相关汇报。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="change" aria-labelledby="change-title">
+    <p class="ht-index">05 / 修改</p>
+    <h2 id="change-title">按核对结果继续改</h2>
+    <div class="ht-body">
+      <ul>
+        <li>按 Ivan 的补充，增加 Karpathy 官方频道为第二数据源，并做 Karpathy 专区；首页可优先混排相关内容，同时保留本地点赞 / 观看对排序的影响。</li>
+        <li>界面改成更接近公开 HackerTube 的浏览方式（侧栏、搜索、卡片网格），但仍是自写实现，不复制对方前端源码与文案——这与最初「不要原样复制」的要求并行成立。</li>
+        <li>快捷键 <kbd>w</kbd>（稍后看）曾被浏览器扩展抢先拦截，站点改为更早接收快捷键并加回归测试。</li>
+        <li>后续又补过完整 HN 评论、关联推荐、语义搜索（基于官方导出向量）等；会话写明无法保证与原站未公开的内部排序权重「逐项完全相同」。</li>
+      </ul>
+      <p class="ht-source">依据：会话 053–068、快捷键修复汇报、后续一致性目标相关总结。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="product" aria-labelledby="product-title">
+    <p class="ht-index">06 / 最终产品</p>
+    <h2 id="product-title">现在可以打开的东西</h2>
+    <div class="ht-body">
+      <p>完整产品站保持独立界面，不套个人站样式；个人站负责讲清「怎样做成」，产品站负责真正使用。</p>
+      <div class="ht-product-card">
+        <p class="ht-product-label">线上产品</p>
+        <a class="ht-product-link" href="https://flychicken067.github.io/hackertube-personal/" target="_blank" rel="noopener noreferrer">flychicken067.github.io/hackertube-personal/</a>
+        <p>公开 HTTPS · GitHub Pages · 播放使用 YouTube 隐私增强嵌入，本站不托管视频文件。</p>
+        <p class="ht-mini-links">
+          <a href="https://github.com/flychicken067/hackertube-personal" target="_blank" rel="noopener noreferrer">代码仓库 ↗</a>
+          <a href="/karpathy/">Karpathy 站内参照 →</a>
+          <a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">Karpathy 原文 ↗</a>
+          <a href="https://hackertube.org/" target="_blank" rel="noopener noreferrer">HackerTube 原站 ↗</a>
+          <a href="/ai-map/">曾鸣原文地图 →</a>
+        </p>
+      </div>
+      <p>在个人站叙事里，Karpathy 与曾鸣是并列参照：一个示范个人怎样借助 Agent 把想法做成作品，一个帮助理解时代变化。HackerTube 个人版是行动证据，不是把参照人物做成销售话术。</p>
+      <p class="ht-boundary">若以后补充「谁在用、用出了什么结果」，必须另有可核对材料；当前没有，就不写。</p>
+      <p class="ht-source">依据：会话中「个人站负责建立信任，产品站负责使用」的上线结构；首页参照卡文案；公开产品页页脚说明。</p>
+    </div>
+  </section>
+</main>
+<footer class="ht-footer">
+  <p>材料有据处写实，未明处留白。首页「行动」卡指向本页；完整产品仍在外链打开。</p>
+  <a href="/">返回个人站</a>
+</footer>
+</body>
+</html>

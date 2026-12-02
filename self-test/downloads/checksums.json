@@ -1,0 +1,9 @@
+{
+  "version": "0.2.0",
+  "algorithm": "SHA-256",
+  "files": {
+    "claude-readiness-0.2.0.zip": "479448984f075042b509a98e51c2fa9d26defa25077811c92d6d5d88b267f6ca",
+    "claude-readiness-0.2.0.mcpb": "aa81f3554c721a9aeab30858f7aa2c008feace6b8fe0872cd376e14d9bf7f059",
+    "claude-readiness-source-0.2.0.zip": "b152f0b32ef0144098463a33c474e1f8b4a20cda01a1d6c63e1d5d11497b2d08"
+  }
+}

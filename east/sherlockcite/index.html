@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SherlockCite 引用查证原型：按身份核对而非搜索命中数，第一次搜索失败保留待查，明确尚未建立公开基准集。">
+<meta name="theme-color" content="#faf9f5">
+<title>SherlockCite · 引用查证原型 — Ivan</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hackertube-case.css">
+</head>
+<body class="ht-case">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="ht-nav">
+  <a class="ht-back" href="/">← Ivan 个人站</a>
+  <nav aria-label="原型章节">
+    <a href="#problem">双向误判</a>
+    <a href="#method">核对准则</a>
+    <a href="#states">三态分流</a>
+    <a href="#boundary">原型边界</a>
+  </nav>
+</header>
+<main id="main">
+  <header class="ht-hero">
+    <p class="ht-kicker">PROTOTYPE 03 / 引用查证方法与原型</p>
+    <h1>SherlockCite</h1>
+    <p class="ht-lede">大模型会编造看似逼真的文献，而匆忙的人工或脚本核查又常犯另一种错：搜了一次没搜到，就痛快地盖章“造假”。SherlockCite 用来把「作品身份核实」与「保留未知中间态」固定成一套查证流程。</p>
+    <p class="ht-boundary" role="note">边界：当前状态为<strong>方法与原型</strong>。缺少公开基准测试集、误报率与召回率指标，本页<strong>不</strong>声称“已解决引用查证”或达到商用准确率。</p>
+    <div class="ht-hero-links">
+      <a class="ht-button" href="/east/notes/citations/">阅读 2026.06 原稿节选 →</a>
+      <a href="/east/agent/">对比案例：Agent 部署与验证链 →</a>
+      <a href="/hackertube/">对比案例：HackerTube 个人版 →</a>
+      <a href="/east/journey/">我的来路 →</a>
+    </div>
+  </header>
+
+  <section class="ht-section" id="problem" aria-labelledby="problem-title">
+    <p class="ht-index">01 / 双向误判</p>
+    <h2 id="problem-title">既要防模型凭空捏造，也要防核查器草率冤枉</h2>
+    <div class="ht-body">
+      <p>在长文写作、行业研究与书稿校对中，把引用交给自动化脚本核验时，最容易同时踩进两个坑：</p>
+      <ul>
+        <li><strong>把“搜到相似词”当成真：</strong>搜索引擎返回了几条包含相近关键词的结果，脚本看到命中数大于零就放行，但作者、年份或期刊根本对不上同一部作品。</li>
+        <li><strong>把“第一次没搜到”当成假：</strong>中文历史资料、书籍章节、非开源期刊或译名差异，经常无法被单次英文/网页检索覆盖；如果立刻判为“幻觉造假”，系统自己就成了新的错误源。</li>
+      </ul>
+      <p class="ht-source">依据：2026 年 6 月引用查证实践记录与公开档案《选择》第四条。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="method" aria-labelledby="method-title">
+    <p class="ht-index">02 / 核对准则</p>
+    <h2 id="method-title">按作品身份核对，不按搜索命中数</h2>
+    <div class="ht-body">
+      <blockquote>
+        <p>“按身份核对，不按搜索命中数。一条引用，只有当证据指向同一部作品时才算数，搜到一个相似的不算。”</p>
+      </blockquote>
+      <p>SherlockCite 在设计检索与比对链时，强制要求对齐作品的身份要素（题名、责任者、出版年份、载体/标识符），而不是统计模糊搜索结果条数：</p>
+      <div class="ht-compare">
+        <article class="ht-card">
+          <span class="ht-card-tag">RULE 01 · 同一性对齐</span>
+          <h3>证据必须指向同一部作品</h3>
+          <p>标题相近但作者或年份冲突时，不得合并认定为“已核实”；宁可暴露冲突交由人工复核，也不拼凑通过。</p>
+        </article>
+        <article class="ht-card">
+          <span class="ht-card-tag">RULE 02 · 缺证不等于证伪</span>
+          <h3>第一次检索未命中先留「待查」</h3>
+          <p>单轮公开检索未覆盖不代表文献不存在；只有在找到明确反向证据（如该期期刊目录实无此文）时才标记冲突。</p>
+        </article>
+      </div>
+      <p class="ht-source">依据：本站公开节选《第一次搜索失败，不是造假的证据》（2026.06）。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="states" aria-labelledby="states-title">
+    <p class="ht-index">03 / 三态分流</p>
+    <h2 id="states-title">把「待查」作为一等公民留在结果里</h2>
+    <div class="ht-body">
+      <p>原型流程将每条引用的核验出口收束为互斥的三种状态，禁止二值化强行判案：</p>
+      <dl class="ht-facts">
+        <div><dt>核实（Verified）</dt><dd>多要素匹配到可复查的一手或权威书目记录，确认指向同一部作品。</dd></div>
+        <div><dt>待查（Pending）</dt><dd>当前公开检索渠道尚未找到足够身份证据；提示补充书影、DOI 或换库人工续查。</dd></div>
+        <div><dt>存疑（Suspect）</dt><dd>检索结果与被查引用出现明确的作者、年份、卷期或归属张冠李戴冲突。</dd></div>
+        <div><dt>反哺全站的规则</dt><dd>这一实践直接沉淀为个人站底线：“事实、推断和未知分开写；没有证据时，不替未知发言。”</dd></div>
+      </dl>
+      <p class="ht-source">依据：<code>workspace-catalog.mjs</code> 原型说明与公开事实底稿 R04 改口记录。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="boundary" aria-labelledby="boundary-title">
+    <p class="ht-index">04 / 原型边界</p>
+    <h2 id="boundary-title">为什么它仍然标着「原型」</h2>
+    <div class="ht-body">
+      <ul>
+        <li><strong>缺少公开基准集：</strong>目前仅在个人写作与书稿核校样本中使用，尚未构建涵盖中英文、古籍/现代期刊、真假混排的公开评测集。</li>
+        <li><strong>未发布准确率数字：</strong>在没有可复现的误报率（False Positive）与召回率（Recall）统计前，本站不写任何百分比成效指标。</li>
+        <li><strong>不替代人工终审：</strong>工具只负责把可快速核实的条目筛清、把冲突与待查显式拎出，最终署名责任仍在作者本人。</li>
+      </ul>
+      <div class="ht-product-card">
+        <p class="ht-product-label">四张项目卡现已全部贯通</p>
+        <p>至此，首页展示的四项工作均可在站内查看对应规范、案例或原型边界：</p>
+        <p class="ht-mini-links">
+          <a href="/east/harness/">01 · Harness UI 规范 →</a>
+          <a href="/east/agent/">02 · Agent 部署与验证链 →</a>
+          <a href="/hackertube/">04 · HackerTube 个人版案例 →</a>
+          <a href="/">返回个人站首页 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ht-footer">
+  <p>按身份核对，保留待查；没有公开基准测试前，只按原型如实记录。</p>
+  <a href="/">返回个人站</a>
+</footer>
+</body>
+</html>

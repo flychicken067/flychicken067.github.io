@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  [INPUT]: Depends on ./studio.css, ./hf-session.css, ./studio-data.js, ./hf-carousel.js, ./hf-session.js, ./hf-profile.js, and ./studio-app.js.
+  [OUTPUT]: Higgsfield-architecture standalone site for 一万刘 · IVAN LIU (Mode 1: SELECTED 3D stack stage + works plaza;
+            Mode 2: let-me-grow 1060+332px session inspector with folder explorer & 4px contact sheet;
+            Mode 3: @ivanliu 330px+fluid creator profile with 1991-2026 verified trajectory & persistent self-edit).
+  [POS]: ivan-studio/index.html — semantic SPA shell (?v=20261202hf, zero inline styles).
+  [PROTOCOL]: Update this header on change, then check GEMINI.md
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="icon" href="data:,">
+  <title>一万刘 · IVAN LIU (@ivanliu)</title>
+  <link rel="stylesheet" href="./studio.css?v=20261202pub">
+  <link rel="stylesheet" href="./hf-session.css?v=20261202pub">
+  <script src="./static-state.js"></script>
+  <script src="./studio-data.js?v=20261202pub" defer></script>
+  <script src="./hf-carousel.js?v=20261202pub" defer></script>
+  <script src="./hf-session.js?v=20261202pub" defer></script>
+  <script src="./hf-profile.js?v=20261202pub" defer></script>
+  <script src="./studio-app.js?v=20261202pub" defer></script>
+</head>
+<body>
+  <!-- 状态 1：一级展厅（唯一悬浮胶囊顶栏 + Higgsfield SELECTED 叠卡滑动舞台 + 下半屏分类成品广场） -->
+  <div id="mode-stage">
+    <header class="hf-topbar" id="hf-topbar"></header>
+    <main class="hf-stage-main" id="hf-stage-main"></main>
+  </div>
+
+  <!-- 状态 2：二级作品拆解与实机体验页（对标 higgsfield.ai/@dreambezier/projects/let-me-grow 1060px + 332px） -->
+  <div id="mode-session" hidden></div>
+
+  <!-- 状态 3：@ivanliu 个人档案与 1991—2026 核验来路页（对标 higgsfield.ai/@handle 330px + 右宽双栏） -->
+  <div id="mode-profile" hidden></div>
+
+  <!-- 毛玻璃分镜/模块溯源检查器与本人自编辑弹窗 -->
+  <dialog id="insp-dlg" class="hfs-modal-dlg" closedby="any" aria-label="模块与分镜详情"></dialog>
+  <dialog id="edit-dlg" class="hfs-modal-dlg hfs-fde-dlg" closedby="any" aria-label="本人内容编辑"></dialog>
+
+  <div id="hf-toast" class="hf-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

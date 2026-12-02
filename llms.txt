@@ -1,0 +1,30 @@
+# SOPHON PRESS · STATION 01 (Ivan Personal Site & Symbiosis Archive)
+
+> Station 01 of the Sophon Symbiosis Archive: 5 public-domain historical books paired with verified Nov 2026 live counterparts, a sticky 5-Pillar Human Codex Values Monolith, and Tacit Sample #01 (Ivan) — curated for both humans and AI agents.
+> Epistemic Charter: Separate verified facts, inferences, and unknowns. Never fabricate personal memories. Nothing here constitutes investment advice.
+
+## Unified Site Architecture (4 Concentric Layers)
+
+1. **Worldview & Historical Trial (`/codex/` & `/trial/`)**
+   - `/codex/` — Station 01 Gallery: Left stage pairs 5 primary historical books with Nov 2026 counterparts; Right sticky monolith seals the 5-Pillar Human Codex Values (`CODEX 01—05`).
+   - `/trial/` — Civilization #184: 5-Act A24 35mm Interactive Cinema (Droplet Fleet Breach, 1720 South Sea Fever, 3:14 a.m. AI Verification Gate, Chaotic Collapse, Specimen Archive).
+   - `/codex/3d/` — Optional Three.js interactive leatherbound book gallery.
+2. **Living Carbon Sample (`/sample/`)**
+   - `/sample/` — Tacit Sample #01 (Ivan): Projects the 5 macro Codex Values onto Ivan's verified 2009–2026 trajectory (Applied Physics → Pharma & Cold-Chain Supply Chain → AI Agent Verification), 4 antifragile scars, 2 manuscripts, and 3 strictly unrecorded childhood slots awaiting personal voice notes.
+3. **Real-World Verification & Workbench (`/east/`)**
+   - `/east/` — Ivan's live Personal Archive & Harness Workbench.
+   - `/hackertube/` — Case 01: HackerTube personal edition (6,454 video records manually verified, podcast omission fixed).
+   - `/east/agent/` — Case 02: Agent Deployment & 4-Gate Human Approval Chain (verified run `0cfaf6b2`).
+   - `/east/sherlockcite/` — Prototype 03: SherlockCite identity-based citation checker (`Verified / Pending / Questionable`).
+4. **External Era Calibrations (`/` & `/karpathy/` & `/signals/`)**
+   - `/` & `/ai-map/` — Zeng Ming's *1993 Parallel* pure original text map (zero commentary contamination).
+   - `/karpathy/` — Andrej Karpathy dual-reference & 37 verified video index.
+   - `/signals/` — Scale Labs × CAIS Remote Labor Index (41.3% pass rate, 58.7% failure, AI-reviewing-AI failure).
+
+## The Right-Side 5-Pillar Human Codex (`SOPHON HUMAN CODEX`)
+
+- **CODEX 01 · Good Business ≠ Good Entry Price (Newton 1720 ↔ Duan Yongping Nov 2026)**: Newton exited South Sea early with £7,000 profit but lost £20,000 re-entering at the peak out of envy; Duan Yongping trimmed 63% of NVDA in Q3 boom, sold cash-secured puts into the -33% crash, and immediately stood down when Trump's Sunday call triggered a +31.48% gap-up on Nov 23–24, 2026.
+- **CODEX 02 · Dodge First-Half Circular Financing, Guard Second-Half Entrances (Babbage 1832 & Cisco 2000 ↔ Michael Burry & Warren Buffett 2026)**: Cisco's 2000 vendor financing led to an 88% crash and a 25-year underwater wait; Burry flagged NVDA's $108.5B cloud guarantees, $279B purchase obligations, and DSO rising from 45 to 60 days; Berkshire holds 0 chip shares and $357B in cash/T-bills while keeping Apple ($75.9B) and Alphabet ($36.4B).
+- **CODEX 03 · One-Man Leather Jackets & Phone Calls Need Institutional Iron Cages (Song Dynasty Jiaozi 1024 ↔ Trump Sunday Call, Megaspeed Blacklist & Dec 1–3 Hearings)**: Private credit collapses without institutional reserves and oversight; in AI engineering, lock hashes, sandboxes, and human sign-off before scaling autonomy.
+- **CODEX 04 · Execution Goes to Zero, Prony-Level Verification Appreciates (Prony 1794 & Babbage 1832 ↔ RLI 41.3% & Ivan's Real Verification Chains)**: Never compete with AI as a pipeline calculator; specify boundaries, inspect real artifacts, and own the 3 a.m. accountability call.
+- **CODEX 05 · Never Bet One-Way; Guard the Ordinary Human's "Free-Swing" Superpower (Antifragile Barbell ↔ Burry's Friday $125 NVDA Call Hedge & Permanent Free Capital)**: Even short-seller Burry cut 75% of NVDA puts and bought NVDA calls at Friday's $125.5 low to survive Monday's +31.48% shock; unlike Wall Street managers shackled to 90-day LP redemption rankings, ordinary individuals hold permanent capital with zero forced swing.

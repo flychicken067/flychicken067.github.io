@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  [INPUT]: 依赖 ./sophon-board.css、./sophon-board-data.js 与 ./sophon-board-app.js
+  [OUTPUT]: 交付唯一纯粹的「智子版 aihot.news」信息站（三档自适应：窄窗顶底栏 / 中窗 72px 窄轨 / 宽屏 216px 侧栏）
+  [POS]: poteto-slide-craft/sophon-board.html（站点唯一主入口，零虚构行业样板、零社媒包装、零外部企业关联）
+  [PROTOCOL]: Update this header on change, then check GEMINI.md
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>智子 · 今日 AI 热点与大模型动态精选</title>
+  <link rel="stylesheet" href="./sophon-board.css?v=20261126c">
+</head>
+<body>
+  <!-- < 700px 窄屏/分屏顶部栏（1:1 对齐 aihot.news 手机与窄窗顶栏） -->
+  <header class="ah-phone-bar" id="ah-phone-bar">
+    <a class="ah-phone-brand" href="#selected" id="phone-home">
+      <span class="ah-wordmark-dot" aria-hidden="true"></span>
+      <span>SOPHON</span>
+    </a>
+    <div class="ah-pill-track ah-pill-track-sm" id="phone-switch" aria-label="看精选或全部"></div>
+    <button type="button" class="ah-icon-btn" id="phone-theme-btn" aria-label="切换深浅色" title="切换外观">
+      <span class="theme-to-dark" aria-hidden="true">☾</span>
+      <span class="theme-to-light" aria-hidden="true">☀</span>
+    </button>
+  </header>
+
+  <div class="ah-shell">
+    <!-- 700px–940px 窄图标轨 + ≥ 941px 完整分组侧栏 -->
+    <aside class="ah-sidebar" aria-label="站点导航栏">
+      <div class="ah-rail-only" id="ah-rail-nav"></div>
+
+      <div class="ah-full-only">
+        <div>
+          <a class="ah-wordmark" href="#selected" id="brand-home">
+            <span class="ah-wordmark-dot" aria-hidden="true"></span>
+            <span>SOPHON</span>
+            <span class="ah-wordmark-sub">智子</span>
+          </a>
+          <nav aria-label="主导航" id="ah-nav"></nav>
+        </div>
+
+        <div class="ah-side-foot">
+          <div class="ah-side-actions">
+            <button type="button" class="ah-quiet-btn" id="theme-toggle">
+              <span class="theme-to-dark">深色外观</span>
+              <span class="theme-to-light">浅色外观</span>
+            </button>
+          </div>
+          <div>每天 08:00 发布日报 · Ivan 出品</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="ah-main" id="ah-main"></main>
+  </div>
+
+  <!-- < 700px 底部六栏导航（精选 / 全部 / 热点 / 日报 / 模型榜 / 更多） -->
+  <nav class="ah-bottom-bar" id="ah-bottom-bar" aria-label="底部主导航"></nav>
+
+  <script src="./sophon-board-data.js?v=20261126c"></script>
+  <script src="./sophon-board-chart.js?v=20261126c"></script>
+  <script src="./sophon-board-app.js?v=20261126c"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+/**
+ * [INPUT]: 依赖 ./styles.css 定义的色彩与手写字体自定义属性 (--ink-black, --marker-*)
+ * [OUTPUT]: 提供手写中文对话气泡、古籍引文横幅、下一幕推理悬念栏与右侧三期合龙价值观碑样式
+ * [POS]: poteto-slide-craft 的叙事专刊扩展样式表，被 nov25.html 加载，遵循 OCP 与单文件 ≤800 行约束
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+/* === 1. PLAIN-CHINESE HAND-DRAWN SPEECH BUBBLES === */
+.comic-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  inline-size: 100%;
+}
+
+.bubble-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.talk-bubble {
+  position: relative;
+  border: 2.2px solid var(--ink-black);
+  border-radius: 1.1rem;
+  padding: 0.65rem 0.85rem;
+  background: #ffffff;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-black);
+}
+
+.talk-bubble::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -9px;
+  inset-inline-start: 28%;
+  inline-size: 14px;
+  block-size: 14px;
+  background: #ffffff;
+  border-inline-end: 2.2px solid var(--ink-black);
+  border-block-end: 2.2px solid var(--ink-black);
+  transform: rotate(45deg);
+}
+
+.talk-bubble.right-tail::after {
+  inset-inline-start: auto;
+  inset-inline-end: 28%;
+}
+
+.bubble-speaker {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-block-end: 0.15rem;
+}
+
+.bubble-speaker.blue {
+  color: var(--marker-blue);
+}
+
+.bubble-speaker.coral {
+  color: var(--marker-coral);
+}
+
+.mascot-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.side-prop-icon {
+  inline-size: 4rem;
+  block-size: 4rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-block-end: 0.5rem;
+}
+
+/* === 2. CONNECTED 4-ACT STORYLINE & RIGHT VALUES MONOLITH === */
+.slide-with-codex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15.2rem;
+  gap: 1.35rem;
+  align-items: stretch;
+  flex: 1;
+}
+
+.story-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.story-two-col {
+  display: grid;
+  grid-template-columns: 0.96fr 1.12fr;
+  gap: 1.2rem;
+  align-items: center;
+  flex: 1;
+}
+
+.book-banner {
+  border: 2px solid var(--ink-black);
+  border-inline-start: 6px solid var(--marker-amber);
+  border-radius: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  background: #fffdf9;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.book-banner img {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  flex: none;
+  margin-block-start: 0.1rem;
+}
+
+.book-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9c5718;
+}
+
+.book-quote {
+  margin: 0.12rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.42;
+  color: var(--ink-black);
+}
+
+.next-hook-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-block-start: 1.5px dashed #d1d5db;
+  padding-block-start: 0.55rem;
+}
+
+.hook-question {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--marker-coral);
+}
+
+.next-act-btn {
+  appearance: none;
+  border: 2px solid var(--ink-black);
+  background: var(--ink-black);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  min-block-size: 2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}
+
+.next-act-btn:hover {
+  background: var(--marker-coral);
+  border-color: var(--marker-coral);
+}
+
+.codex-rail {
+  border: 2.2px solid var(--ink-black);
+  border-radius: 0.5rem;
+  padding: 0.85rem 0.8rem;
+  background: #faf8f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.codex-rail-head {
+  border-block-end: 1.5px solid var(--ink-black);
+  padding-block-end: 0.4rem;
+}
+
+.codex-rail-tag {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--marker-coral);
+}
+
+.codex-rail-title {
+  margin: 0.1rem 0 0;
+  font-size: 1.02rem;
+  color: var(--ink-black);
+}
+
+.codex-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.codex-item {
+  border: 1.5px solid #d1d5db;
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  background: #ffffff;
+  opacity: 0.3;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.codex-item.unlocked {
+  opacity: 1;
+  border-color: var(--ink-black);
+}
+
+.codex-item.current {
+  opacity: 1;
+  border: 2px solid var(--marker-coral);
+  background: #fff8f6;
+}
+
+.codex-ep {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--marker-blue);
+}
+
+.codex-law {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: var(--ink-black);
+  margin-block-top: 0.08rem;
+}
+
+.codex-rail-foot {
+  margin: 0;
+  font-size: 0.7rem;
+  color: #6b7280;
+  line-height: 1.35;
+}
+
+@media (max-width: 68rem) {
+  .slide-with-codex,
+  .story-two-col {
+    grid-template-columns: 1fr;
+  }
+}

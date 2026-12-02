@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="1993 对照记：用 RLI 远程劳动力指数（Fable 5.2 41.3%）、Tim O'Reilly、Foundation Capital 决策轨迹与红杉/Shopify 四个外部刻度，校准 Ivan 的 AI 行动与边界。">
+<meta name="theme-color" content="#faf9f5">
+<title>1993 对照记 · 四个外部刻度与我的行动 — Ivan</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hackertube-case.css">
+</head>
+<body class="ht-case">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="ht-nav">
+  <a class="ht-back" href="/">← 首页 · 曾鸣原文地图</a>
+  <nav aria-label="对照章节">
+    <a href="#rli">01 能力刻度</a>
+    <a href="#accountability">02 问责卡点</a>
+    <a href="#context-graph">03 决策轨迹</a>
+    <a href="#tasks">04 人的位置</a>
+  </nav>
+</header>
+<main id="main">
+  <header class="ht-hero">
+    <p class="ht-kicker">SIGNALS / 1993 对照记 · 2026.11</p>
+    <h1>四个外部刻度，与我的行动</h1>
+    <p class="ht-lede">读完曾鸣《当下，像极了1993》，最实际的追问不是复述金句，而是拿全球最新的实测数据与一线工程框架做交叉核对：AI 上岗到底走到了几分？应用爆发卡在什么机制上？对我这样一个从医药与供应链走进 AI 的建造者，每条判断落在哪件具体的事上？</p>
+    <p class="ht-boundary" role="note">边界：本页是我个人的对照笔记，<strong>独立于首页曾鸣原文存放</strong>，不把外部数据混同为曾鸣原话；所有评测引用均同时保留通过率与失败前提，<strong>不</strong>外推“半年取代全部远程工作”等未验证结论。</p>
+    <div class="ht-hero-links">
+      <a class="ht-button" href="/codex/">打开《人类学习手册》3D 活古籍 →</a>
+      <a href="/east/">进入 Ivan 工作台 →</a>
+      <a href="/">回看曾鸣原文地图 →</a>
+      <a href="/karpathy/">Karpathy 参照 →</a>
+      <a href="/hackertube/">案例 01：HackerTube →</a>
+      <a href="/east/agent/">案例 02：Agent 验证链 →</a>
+    </div>
+  </header>
+
+  <section class="ht-section" id="rli" aria-labelledby="rli-title">
+    <p class="ht-index">01 / 能力刻度 · 60 分奇点走到哪了</p>
+    <h2 id="rli-title">从 2.5% 到 41.3%：数字执行力陡增，但 AI 当不了验收人</h2>
+    <div class="ht-body">
+      <blockquote>
+        <p>曾鸣原话：“要把智能复利的飞轮转起来，最难的是我称为 AI 能否过 60 分，它能否上岗……人在里面要扮演非常大的作用。”</p>
+      </blockquote>
+      <p><strong>外部刻度（Scale Labs × CAIS「远程劳动力指数 RLI」，2026.11）：</strong>不同于做题刷榜，RLI 直接取自 Upwork 上 358 位专业自由职业者真实交付结款的 <strong>240 个完整项目</strong>（覆盖文档、音频、视频、3D 建模、CAD 图纸等 23 个工种，总价值约 $14.4 万，人类平均耗时 28.9 小时）。由 3 名人类领域专家盲评，只有达到“理性甲方愿意验收付款”才算通过：</p>
+      <dl class="ht-facts">
+        <div><dt>一年跃迁曲线</dt><dd>2025.10 榜首仅 <strong>2.5%</strong> → 2026.07 升至 <strong>16.1%</strong> → 2026.11 Claude Fable 5.2 跳至 <strong>41.3%</strong>（接近第二名的两倍）。</dd></div>
+        <div><dt>另一半硬事实</dt><dd>仍有 <strong>58.7%</strong> 未达专业验收线，集中败在粗糙外行感、漏文件截断、导出格式损坏与跨视图逻辑自相矛盾。</dd></div>
+        <div><dt>选题前提边界</dt><dd>评测集<strong>预先剔除</strong>了需要同客户反复沟通对齐需求、团队多角色协作、长期追踪业务效果及线下物理现场的工作。</dd></div>
+        <div><dt>关键实验发现</dt><dd>研究团队尝试用另一个大模型自动验收打分<strong>彻底失败</strong>——AI 评审不会用专业软件深查源文件，极易被表面工整的次品骗过。</dd></div>
+      </dl>
+      <p><strong>落回我的行动：</strong>这组实验几乎原样解释了我做 <a href="/hackertube/">HackerTube 个人版</a> 的体感：给清任务书后，Agent 两小时就能把静态视频站跑通上线（执行侧门槛骤降）；但<strong>写清分阶段边界</strong>，以及上线后<strong>由人亲自打开核对、揪出漏掉的 20 期播客与跨天时长解析 Bug</strong>，恰恰是那 58.7% 与“AI 审 AI 失败”所暴露的人类必守位置。</p>
+      <p class="ht-source">一手来源：<a href="https://labs.scale.com/leaderboard/rli" target="_blank" rel="noopener noreferrer">Scale Labs RLI 官方榜单与方法论 ↗</a> · <a href="https://the-decoder.com/anthropics-fable-5-2-completes-41-percent-of-real-freelance-jobs-up-from-2-5-percent-a-year-ago/" target="_blank" rel="noopener noreferrer">The Decoder 2026-11-10 实测报道 ↗</a></p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="accountability" aria-labelledby="accountability-title">
+    <p class="ht-index">02 / 爆发卡点 · 1993 还在等什么机制</p>
+    <h2 id="accountability-title">缺的不只是交互壳，更是 Agent 时代的「HTTPS 问责层」</h2>
+    <div class="ht-body">
+      <blockquote>
+        <p>曾鸣原话：“现在大概就是 1993 年，‘浏览器’还没有出现……如果 AI 不能对结果负责，我们还是不敢把任务交给它。”</p>
+      </blockquote>
+      <p><strong>外部刻度（Tim O’Reilly《Where Are the “Killer Apps” of AI?》，2026.11.11）：</strong>O’Reilly 同样把 1989—1995 的 Web 周期与 2017—2026 的 AI 周期逐年对齐：今天的模型竞争就像当年微软与网景的平台战，Claude Code 与 Codex 相当于这个时代的 BASIC 语言和底层水管。他进一步点破了一个历史细节：1994 年电商之所以能从玩具变成亚马逊，关键在于网景落地了 <strong>HTTPS 加密协议</strong>，让人敢在网页里输入信用卡号；今天 Agent 真正缺的也是<strong>身份授权、价值结算与责任归属机制（Accountability）</strong>。</p>
+      <p><strong>落回我的行动：</strong>过去十多年在医药 OTC 终端、温控冷链与基层诊所检验里做交付，我最清楚真实组织为什么不敢放权——<strong>「AI 可以生成，不能接凌晨三点的电话」</strong>。因此在设计本站的 <a href="/east/agent/">Agent 部署与验证链</a> 时，我没有追求“全自动无人值守”，而是把服务端可信资料锁定、沙箱禁止覆盖与<strong>写盘前强制挂起人工审批</strong>做成硬约束：先解决“谁放行、怎么查”，组织才敢逐步把活交出去。</p>
+      <p class="ht-source">一手来源：<a href="https://www.oreilly.com/radar/where-are-the-killer-apps-of-ai/" target="_blank" rel="noopener noreferrer">Tim O’Reilly · O’Reilly Radar（2026-11-11）↗</a> · 站内节选：<a href="/east/notes/accountability/">《写作与问责》→</a></p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="context-graph" aria-labelledby="context-graph-title">
+    <p class="ht-index">03 / 组织护城河 · 组织 OS 的工程形态</p>
+    <h2 id="context-graph-title">传统软件只存「结果」，智能复利靠存「决策轨迹」</h2>
+    <div class="ht-body">
+      <blockquote>
+        <p>曾鸣原话：“真正重要的是搭建组织的操作系统……组织记忆要把不同的事实、判断、分歧、历史决策以及来源组织起来，让需要的人和 AI 在正确的时刻可以调用。”</p>
+      </blockquote>
+      <p><strong>外部刻度（Foundation Capital《Context Graphs: AI’s Trillion-Dollar Opportunity》）：</strong>合伙人 Jaya Gupta 与 Ashu Garg 为曾鸣说的“还没看到完整案例的组织记忆底座”给出了清晰的工程定义——<strong>上下文图谱（Context Graph）</strong>与<strong>决策轨迹（Decision Traces）</strong>：</p>
+      <div class="ht-compare">
+        <article class="ht-card">
+          <span class="ht-card-tag">旧底座 · System of Record</span>
+          <h3>CRM / ERP 只记录最终状态</h3>
+          <p>系统里只写着“续约打了 8 折”，却丢掉了“因本季三次故障、参照上季先例、由哪位负责人在群里特批”的全部上下文，无法复盘也无法供 AI 学习。</p>
+        </article>
+        <article class="ht-card">
+          <span class="ht-card-tag">新底座 · Decision Traces</span>
+          <h3>在执行链路上捕获“为什么放行”</h3>
+          <p>无需第一天全自动：Agent 汇总跨系统事实并提议，人在环路中审批例外，系统当场把输入证据、规则版本与批准理由存成可检索判例，越积越聪明。</p>
+        </article>
+      </div>
+      <p><strong>落回我的行动：</strong>这正是我在医药供应链定价、冷链异常路由处理中最熟悉的那层“散落在人脑和聊天记录里的现场经验”。在本站工作台（<code>runtime/</code>）原型里，每一次任务都会将<strong>公开资料的 12 位 SHA-256 版本哈希、任务上下文与人工审批事件</strong>固化在同一会话目录内；做 <a href="/east/sherlockcite/">SherlockCite 引用查证原型</a> 时同样坚持保留「待查」中间态，不让系统抹掉不确定性。</p>
+      <p class="ht-source">一手来源：<a href="https://foundationcapital.com/ideas/context-graphs-ais-trillion-dollar-opportunity" target="_blank" rel="noopener noreferrer">Foundation Capital · Context Graphs 原文 ↗</a> · 站内原型：<a href="/east/sherlockcite/">SherlockCite →</a></p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="tasks" aria-labelledby="tasks-title">
+    <p class="ht-index">04 / 人的位置 · 岗位变任务之后</p>
+    <h2 id="tasks-title">纯执行切片被压缩，「定义问题 + 关键判断 + 验收担责」升值</h2>
+    <div class="ht-body">
+      <blockquote>
+        <p>曾鸣原话：“现代组织的基本单元从岗位开始变成了任务……它不是‘我帮你做了什么’，而是‘我做到了什么’。”</p>
+      </blockquote>
+      <p><strong>外部刻度（Shopify AI 备忘录 × 红杉资本 Service-as-Software）：</strong>两股一线趋势正在同时挤压旧岗位结构：</p>
+      <ul>
+        <li><strong>编制门控（Shopify CEO Tobi Lütke）：</strong>团队申请新增岗位前，必须先实证为什么不能用 AI Agent 完成该任务；同时严禁员工把未经本人审阅核实的 AI 产出像“垃圾手雷（Slop Grenades）”一样甩给下游同事。</li>
+        <li><strong>按结果交付（红杉合伙人 Julien Bek &amp; Sierra）：</strong>把业务拆解为「有明确对错标准的智能（Intelligence）」与「依赖经验与担责的判断（Judgment）」——在法务、核保、理赔、客诉等高智能加少量关键判断的场景，直接按解决结果而非软件账号收费。</li>
+      </ul>
+      <p><strong>落回我的行动：</strong>回看我从应用物理、医药市场、冷链物流到独立创业与企业 AI 交付的 <a href="/east/journey/">十多年来路</a>，踩过最大的坑就是误以为“把 AI 工具交付出去就算落地”。把这四个外部刻度合在一起，我现在只守住三件机器替代不了的事：</p>
+      <ol class="ht-ask-list">
+        <li><strong>在复杂业务现场定义真问题：</strong>分清哪一段是可标准化的任务切片，哪一段藏着跨角色利益与履约约束。</li>
+        <li><strong>搭建带证据边界的验证链：</strong>让 Agent 干重活，但把来源核对、例外审批与回退路径焊死在流程里。</li>
+        <li><strong>亲自做最终验收并承担结果：</strong>没有验收人、使用记录与业务前后对比，绝不把工程产量写成落地成果。</li>
+      </ol>
+      <p class="ht-source">一手来源：<a href="https://fortune.com/2026/04/21/services-are-the-new-software-sequoia-venture-capital-julien-bek-ai-native-eye-on-ai/" target="_blank" rel="noopener noreferrer">Fortune 专访红杉 Julien Bek（2026-04-21）↗</a> · <a href="https://www.cnbc.com/2025/04/07/shopify-ceo-prove-ai-cant-do-jobs-before-asking-for-more-headcount.html" target="_blank" rel="noopener noreferrer">CNBC 报道 Shopify 备忘录 ↗</a></p>
+
+      <div class="ht-product-card">
+        <p class="ht-product-label">回到我的档案与实践现场</p>
+        <p>外部刻度只用来校准方向；真正的账本落在做过的事、踩过的坑和可打开验证的作品里：</p>
+        <p class="ht-mini-links">
+          <a href="/east/journey/">01 来路：从河北村庄到 AI 现场 →</a>
+          <a href="/karpathy/">02 参照：Karpathy 与 37 条目录 →</a>
+          <a href="/hackertube/">03 行动：HackerTube 个人版 →</a>
+          <a href="/east/agent/">04 行动：Agent 部署与验证链 →</a>
+          <a href="/east/">进入 Ivan 工作台 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ht-footer">
+  <p>曾鸣原文归首页，外部实证归对照，个人行动归案例；三者分层留档，互不冒充。</p>
+  <a href="/">返回首页</a>
+</footer>
+</body>
+</html>

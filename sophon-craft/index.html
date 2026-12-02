@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!--
+  [INPUT]: 依赖 ./styles.css、./app.js、./assets/fonts/{ShantellSans-Variable,LXGWWenKai-Medium}.ttf 与 ./assets/stickers/*.png
+  [OUTPUT]: 提供三体智子 4.22 光年观测视角 × 历史四卷古书 × 2026.11 全量实证 × 本人茶桌干蜡笔贴纸四幕交互简报
+  [POS]: poteto-slide-craft 入口文档，统一承载 @poteto 手写贴纸工艺与智子五阶碳基生存法典
+  [PROTOCOL]: Update this header on change, then check GEMINI.md
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sophon Observation Deck · 三体智子视角 × 手写干蜡笔简报</title>
+  <link rel="preload" href="./assets/fonts/ShantellSans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/LXGWWenKai-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand-badge">
+      <span class="summit-pill">SOPHON · 4.22 LY</span>
+      <a href="./nov25.html" class="brand-sub" style="color:#ff9e8a;text-decoration:underline;text-underline-offset:3px;">查看 11.25 今日晨间特辑 →</a>
+    </div>
+
+    <div class="tablist-scroller" role="tablist" aria-label="三体智子四幕观测切换">
+      <button type="button" role="tab" id="tab-pyramid" aria-selected="true" tabindex="0">01 · 五阶碳基生存金字塔</button>
+      <button type="button" role="tab" id="tab-formal" aria-selected="false" tabindex="-1">02 · 0.1s 古书×2026 四大现场</button>
+      <button type="button" role="tab" id="tab-ivan" aria-selected="false" tabindex="-1">03 · 碳基样本 #01 (茶桌实证)</button>
+      <button type="button" role="tab" id="tab-lab" aria-selected="false" tabindex="-1">04 · 手写体×三体贴纸实验台</button>
+    </div>
+
+    <div class="key-hint"><kbd>←</kbd> <kbd>→</kbd> 切幕 · 点击层级聚光</div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="deck-stack">
+
+      <!-- ==================== SLIDE 01: SOPHON 5-TIER CARBON SURVIVAL PYRAMID ==================== -->
+      <section role="tabpanel" id="panel-pyramid" aria-labelledby="tab-pyramid">
+        <div class="slide-frame">
+          <div>
+            <div class="slide-header">
+              <h1 class="slide-title hand" tabindex="-1">why do carbon humans lose in every boom?</h1>
+              <p class="slide-subtitle hand">sophon log #184 · 智子 0.1 秒翻完 300 年账本后的五阶生存倒金字塔</p>
+            </div>
+
+            <div class="pyramid-controls" aria-label="智子观测聚光预设">
+              <button type="button" class="preset-btn" data-pyr-preset="all" aria-pressed="false">0.1s 全卷展开 (CODEX 01–05)</button>
+              <button type="button" class="preset-btn" data-pyr-preset="top2" aria-pressed="true">泡沫边界与现金流审计 (01–02)</button>
+              <button type="button" class="preset-btn" data-pyr-preset="mid2" aria-pressed="false">白宫红机与执行坍缩 (03–04)</button>
+              <button type="button" class="preset-btn" data-pyr-preset="apex" aria-pressed="false">水滴穿不透的唯一底牌 (CODEX 05)</button>
+            </div>
+          </div>
+
+          <div class="pyramid-stage">
+            <div class="cost-axis" aria-hidden="true">
+              <span class="cost-label hand">lock risk</span>
+              <svg class="cost-arrow-svg" viewBox="0 0 24 340" fill="none">
+                <line x1="12" y1="8" x2="12" y2="328" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M5 320 L12 331 L19 320" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="pyramid-svg-wrap">
+              <svg class="pyramid-svg" viewBox="0 0 820 368" role="img" aria-label="智子五阶碳基生存法典倒金字塔：boundary、audit、sovereign、verification、carbon scar">
+                <!-- Tier 1: CODEX 01 boundary -->
+                <g class="pyr-tier" data-tier="0">
+                  <polygon class="tier-hit" points="10,10 810,10 732,78 88,78" fill="transparent"/>
+                  <g class="tier-text-group">
+                    <text x="410" y="40" text-anchor="middle" class="hand tier-main">01 · boundary 守界</text>
+                    <text x="410" y="62" text-anchor="middle" class="hand tier-sub">1720 牛顿赔光 £20,000 ↔ 段永平沸腾砍仓 63% · +31.48% 次晨停手</text>
+                  </g>
+                </g>
+
+                <!-- Tier 2: CODEX 02 audit -->
+                <g class="pyr-tier" data-tier="1">
+                  <polygon class="tier-hit" points="88,78 732,78 654,146 166,146" fill="transparent"/>
+                  <g class="tier-text-group">
+                    <text x="410" y="108" text-anchor="middle" class="hand tier-main">02 · audit 审账</text>
+                    <text x="410" y="130" text-anchor="middle" class="hand tier-sub">1832 钱伯斯 ↔ 伯里拆穿 $108.5B 云担保 (周五平 75% Put) · 巴菲特 $357B 现金</text>
+                  </g>
+                </g>
+
+                <!-- Tier 3: CODEX 03 sovereign -->
+                <g class="pyr-tier is-dimmed" data-tier="2">
+                  <polygon class="tier-hit" points="166,146 654,146 576,214 244,214" fill="transparent"/>
+                  <g class="tier-text-group">
+                    <text x="410" y="176" text-anchor="middle" class="hand tier-main">03 · sovereign 识权</text>
+                    <text x="410" y="198" text-anchor="middle" class="hand tier-sub" style="font-size:11.5px;">1023 交子官印 ↔ 特朗普周日致电董事会 · 皮衣返岗</text>
+                  </g>
+                </g>
+
+                <!-- Tier 4: CODEX 04 verification -->
+                <g class="pyr-tier is-dimmed" data-tier="3">
+                  <polygon class="tier-hit" points="244,214 576,214 498,282 322,282" fill="transparent"/>
+                  <g class="tier-text-group">
+                    <text x="410" y="244" text-anchor="middle" class="hand tier-main">04 · gate 把关</text>
+                    <text x="410" y="265" text-anchor="middle" class="hand tier-sub" style="font-size:11px;">普罗尼 ↔ RLI 41.3% 掌管门禁</text>
+                  </g>
+                </g>
+
+                <!-- Tier 5: CODEX 05 carbon scar -->
+                <g class="pyr-tier is-dimmed" data-tier="4">
+                  <polygon class="tier-hit" points="322,282 498,282 410,360" fill="transparent"/>
+                  <g class="tier-text-group">
+                    <text x="410" y="305" text-anchor="middle" class="hand tier-main" style="font-size:15.5px;">05 · scar</text>
+                    <text x="410" y="324" text-anchor="middle" class="hand tier-main" style="font-size:14.5px;">肉身底牌</text>
+                  </g>
+                </g>
+
+                <polygon points="10,10 810,10 410,360" fill="none" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/>
+                <line x1="88" y1="78" x2="732" y2="78" stroke="#141414" stroke-width="1.9"/>
+                <line x1="166" y1="146" x2="654" y2="146" stroke="#141414" stroke-width="1.9"/>
+                <line x1="244" y1="214" x2="576" y2="214" stroke="#141414" stroke-width="1.9"/>
+                <line x1="322" y1="282" x2="498" y2="282" stroke="#141414" stroke-width="1.9"/>
+              </svg>
+            </div>
+          </div>
+
+          <span class="watermark hand">@sophon · 4.22 ly</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 02: 0.1s ARCHIVE READ × NOV 2026 STORM ==================== -->
+      <section role="tabpanel" id="panel-formal" aria-labelledby="tab-formal" hidden="until-found">
+        <div class="slide-frame">
+          <div class="slide-header">
+            <h2 class="slide-title hand" tabindex="-1">0.1s archive read: 2026 is not new</h2>
+            <p class="slide-subtitle hand">智子翻开四卷古书：从白宫周日电话到三大高手，同一出太阳底下旧戏</p>
+          </div>
+
+          <div class="split-showcase">
+            <figure class="sticker-figure">
+              <img class="crayon-sticker" id="sophon-hero-img" src="./assets/stickers/ivan_sophon.png" alt="智子三日凌空与水滴悬停在茶桌上方，观察翻阅 1720 古书与青瓷茶杯的本人干蜡笔形象" width="1199" height="896">
+              <div class="sticker-switcher" aria-label="切换三体观测贴纸与实拍原片">
+                <button type="button" class="preset-btn" data-sophon-view="sophon" aria-pressed="true">智子×水滴观测贴纸</button>
+                <button type="button" class="preset-btn" data-sophon-view="gates" aria-pressed="false">Gates &amp; Taste 版</button>
+                <button type="button" class="preset-btn" data-sophon-view="photo" aria-pressed="false">09.06 茶桌原片</button>
+              </div>
+            </figure>
+
+            <div class="cards-stack">
+              <article class="geo-card coral">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_phone.png" alt="" width="283" height="313">
+                  <h3 class="geo-card-title hand">11.22 call</h3>
+                </div>
+                <p class="geo-card-desc hand">特朗普周日致电施压董事会促黄仁勋返岗，同日拉黑 Megaspeed、12.1–3 听证照开 ↔ 1023 益州交子归官印</p>
+              </article>
+
+              <article class="geo-card green">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_book1720.png" alt="" width="343" height="271">
+                  <h3 class="geo-card-title hand">newton's trap</h3>
+                </div>
+                <p class="geo-card-desc hand">牛顿算准引力却死于二次追高；段永平沸腾期减 NVDA 63%，-33% 卖 Put，+31.48% 跳空次晨果断停手</p>
+              </article>
+
+              <article class="geo-card blue">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_audit.png" alt="" width="305" height="310">
+                  <h3 class="geo-card-title hand">$108.5B audit</h3>
+                </div>
+                <p class="geo-card-desc hand">伯里扒出 $1,085 亿云担保与账期 45→60 天，暴涨前周五 $125.53 平 75% Put；巴菲特握 $3,570 亿现金</p>
+              </article>
+
+              <article class="geo-card amber">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_droplet.png" alt="" width="306" height="312">
+                  <h3 class="geo-card-title hand">droplet &amp; RLI</h3>
+                </div>
+                <p class="geo-card-desc hand">水滴撞毁傲慢舰队、RLI 41.3% 吞噬标准白领工时 ↔ 巴贝奇与普罗尼警示：纯执行必贬值，唯验收权长存</p>
+              </article>
+            </div>
+          </div>
+
+          <span class="watermark hand">@sophon · ep04 synthesis</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 03: CARBON SAMPLE #01 (IVAN PRACTICE) ==================== -->
+      <section role="tabpanel" id="panel-ivan" aria-labelledby="tab-ivan" hidden="until-found">
+        <div class="slide-frame">
+          <div class="slide-header">
+            <h2 class="slide-title hand" tabindex="-1">why sophon cannot lock carbon sample #01</h2>
+            <p class="slide-subtitle hand">技术让所有人得偿所愿：一部分主动，一部分被动 · 2009–2026 碳基实证</p>
+          </div>
+
+          <div class="split-showcase">
+            <figure class="sticker-figure">
+              <img class="crayon-sticker" id="ivan-hero-img" src="./assets/stickers/ivan_mascot_solo.png" alt="捧着青瓷茶杯坐在 MacBook 前的本人干蜡笔独立贴纸" width="909" height="911">
+              <p class="slide-foot-note hand" style="margin-top:0.65rem;">智子能锁死公理推演，锁不死带伤疤的碳基定力（仅作认知拆解，不构成投资建议）</p>
+            </figure>
+
+            <div class="cards-stack">
+              <article class="geo-card blue">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_sophon.png" alt="" width="332" height="293">
+                  <h3 class="geo-card-title hand">physics root</h3>
+                </div>
+                <p class="geo-card-desc hand">2009 应用物理底色 → 先问第一性守恒律与物理边界，不追无锚叙事 (CODEX 01)</p>
+              </article>
+
+              <article class="geo-card green">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_audit.png" alt="" width="305" height="310">
+                  <h3 class="geo-card-title hand">cold-chain</h3>
+                </div>
+                <p class="geo-card-desc hand">医药与冷链硬仗 → 温控与账期假不了一秒，练就穿透表象的底表审计 (CODEX 02–03)</p>
+              </article>
+
+              <article class="geo-card coral">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/icon_gate.png" alt="" width="271" height="321">
+                  <h3 class="geo-card-title hand">4-gate code</h3>
+                </div>
+                <p class="geo-card-desc hand">0cfaf6b2 四道门禁 + 36 单测 + 6,454 条实证 → 用确定性门禁驯服硅基算力 (CODEX 04)</p>
+              </article>
+
+              <article class="geo-card amber">
+                <div class="geo-card-head">
+                  <img class="mini-icon" src="./assets/stickers/tri_teacup.png" alt="" width="245" height="326">
+                  <h3 class="geo-card-title hand">carbon tea</h3>
+                </div>
+                <p class="geo-card-desc hand">茶桌前做“主动者” → 诚实保留 3 处口述留白，以肉身品味与担责掌舵 (CODEX 05)</p>
+              </article>
+            </div>
+          </div>
+
+          <span class="watermark hand">@ivan · sample #01</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 04: LIVE FONT & TRISOLARIS STICKER LAB ==================== -->
+      <section role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" hidden="until-found">
+        <div class="slide-frame" id="lab-slide-frame">
+          <div class="slide-header">
+            <h2 class="slide-title hand" tabindex="-1">sophon typography &amp; dry-crayon sticker lab</h2>
+            <p class="slide-subtitle hand">Shantell Sans × 霞鹜文楷双剑合璧 · 实时调参实验台</p>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-box">
+              <p class="lab-kicker">1 · Shantell Sans Variable + 霞鹜文楷 (可点击直接改字)</p>
+              <div class="live-specimen hand" id="live-specimen" contenteditable="true" spellcheck="false" aria-label="可编辑中英手写字体实时预览">Sophon 4.22 ly — 技术让所有人得偿所愿，一部分主动，一部分被动。</div>
+
+              <div class="slider-list">
+                <label class="slider-row">
+                  <span>Informality (INFM)</span>
+                  <input type="range" id="ctrl-infm" min="0" max="100" value="100">
+                  <output class="slider-val" id="val-infm">100</output>
+                </label>
+                <label class="slider-row">
+                  <span>Bounce (BNCE)</span>
+                  <input type="range" id="ctrl-bnce" min="-50" max="100" value="25">
+                  <output class="slider-val" id="val-bnce">25</output>
+                </label>
+                <label class="slider-row">
+                  <span>Weight (wght)</span>
+                  <input type="range" id="ctrl-wght" min="350" max="800" value="700">
+                  <output class="slider-val" id="val-wght">700</output>
+                </label>
+              </div>
+
+              <div class="toggle-bar">
+                <button type="button" class="preset-btn" id="btn-toggle-calt" aria-pressed="true">OpenType 随机字形 (calt): ON</button>
+                <button type="button" class="preset-btn" id="btn-reset-font">恢复黄金参数 (700 / 100 / 25)</button>
+              </div>
+
+              <div class="palette-chips" aria-label="四色马克笔色盘">
+                <span class="swatch"><i class="swatch-dot" style="background:#141414"></i>#141414 炭黑</span>
+                <span class="swatch"><i class="swatch-dot" style="background:#D97373"></i>#D97373 珊瑚红</span>
+                <span class="swatch"><i class="swatch-dot" style="background:#4A90D9"></i>#4A90D9 智子蓝</span>
+                <span class="swatch"><i class="swatch-dot" style="background:#38A169"></i>#38A169 青瓷绿</span>
+              </div>
+            </div>
+
+            <div class="lab-box">
+              <p class="lab-kicker">2 · 三体 × 历史原典六枚白底干蜡笔图标包</p>
+              <div class="toggle-bar" style="margin-block:0 0.65rem;">
+                <button type="button" class="preset-btn" id="btn-toggle-paper" aria-pressed="false">切换古籍暖米纸 (#FAF5EC) 检验免抠图融合</button>
+                <button type="button" class="preset-btn" id="btn-toggle-blend" aria-pressed="true">mix-blend-mode: multiply (ON)</button>
+              </div>
+
+              <div class="icon-pack-grid">
+                <div class="icon-cell">
+                  <img src="./assets/stickers/tri_sophon.png" alt="三日凌空与智子图标" width="332" height="293">
+                  <span class="hand">三日·智子</span>
+                </div>
+                <div class="icon-cell">
+                  <img src="./assets/stickers/tri_droplet.png" alt="三体水滴探测器图标" width="306" height="312">
+                  <span class="hand">水滴穿舰</span>
+                </div>
+                <div class="icon-cell">
+                  <img src="./assets/stickers/tri_book1720.png" alt="1720 古书与牛顿苹果图标" width="343" height="271">
+                  <span class="hand">1720 古书</span>
+                </div>
+                <div class="icon-cell">
+                  <img src="./assets/stickers/tri_phone.png" alt="白宫周日红色电话图标" width="283" height="313">
+                  <span class="hand">周日红机</span>
+                </div>
+                <div class="icon-cell">
+                  <img src="./assets/stickers/tri_audit.png" alt="财报附注放大镜审计图标" width="305" height="310">
+                  <span class="hand">$108B 审账</span>
+                </div>
+                <div class="icon-cell">
+                  <img src="./assets/stickers/tri_teacup.png" alt="青瓷热茶碳基锚点图标" width="245" height="326">
+                  <span class="hand">青瓷定力</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="watermark hand">@sophon · station 01 craft</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/**
+ * [INPUT]: 无外部依赖，与 /zeng-original.css 共同服务于根首页 / 与 /ai-map/ 曾鸣原文地图页
+ * [OUTPUT]: 提供 .map-nav、.map-links、.map-hero 与响应式阅读容器样式
+ * [POS]: public/ 下的曾鸣原文地图首页壳层样式表，保持纸面克制质感并适配桌面与移动端顶栏导航
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+:root{--bg:#f7f5ef;--ink:#252e28;--muted:#737b72;--line:#dedfd5;--hover:#e6eadd;--link:#456648}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+a{color:inherit}
+button,input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.map-nav,footer{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 32px}
+.wordmark{text-decoration:none;font-size:14px;font-weight:550}
+.wordmark span{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:6px}
+.map-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted)}
+.map-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+.map-links a:hover{color:var(--ink)}
+.map-links a:last-child{color:var(--ink);font-weight:500}
+footer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:34px;gap:24px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+main{max-width:1160px;margin:auto;padding:0 32px}
+.map-hero{padding:30px 0;border-bottom:1px solid var(--line);margin-bottom:28px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted)}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.4;letter-spacing:-1.5px;font-weight:550;margin:20px 0}
+.lead{font-size:12px;color:var(--muted)}
+@media(max-width:680px){
+  .map-nav,footer{padding:20px}
+  .map-links{gap:12px;font-size:11px}
+  main{padding:0 20px}
+  .map-hero{padding:18px 0}
+  h1{font-size:30px}
+}

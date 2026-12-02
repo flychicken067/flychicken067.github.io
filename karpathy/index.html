@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Andrej Karpathy 站内参照页：与曾鸣并列，整理其 HackerTube 四步开发逻辑与 37 条公开视频/播客索引。">
+<meta name="theme-color" content="#faf9f5">
+<title>Andrej Karpathy · 参照 — Ivan</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hackertube-case.css">
+</head>
+<body class="ht-case">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="ht-nav">
+  <a class="ht-back" href="/">← Ivan 个人站</a>
+  <nav aria-label="参照章节">
+    <a href="#pair">并列参照</a>
+    <a href="#logic">开发逻辑</a>
+    <a href="#catalog">37 条索引</a>
+    <a href="#action">本站行动</a>
+  </nav>
+</header>
+<main id="main">
+  <header class="ht-hero">
+    <p class="ht-kicker">REFERENCE / 参照 · 与曾鸣并列</p>
+    <h1>Andrej Karpathy</h1>
+    <p class="ht-lede">OpenAI 创始成员之一、前 Tesla AI 负责人。在我的个人站里，他与曾鸣并列：曾鸣帮我理解「当下像极了 1993」的产业位置，Karpathy 示范个体怎样直接同 Agent 对话，在几小时内把想法做成可用作品。</p>
+    <p class="ht-boundary" role="note">边界：本页只整理其公开文章、个人官网与官方频道可核对的信息；把曾鸣与 Karpathy 并列是<strong>我自己的对照读法</strong>，不代表原作者之间的联合观点或任何形式的背书。</p>
+    <div class="ht-hero-links">
+      <a class="ht-button" href="/hackertube/">看我照着做的案例 →</a>
+      <a href="/ai-map/">并列参照：曾鸣原文地图 →</a>
+      <a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">HackerTube 原文 ↗</a>
+      <a href="https://karpathy.ai/" target="_blank" rel="noopener noreferrer">karpathy.ai ↗</a>
+    </div>
+  </header>
+
+  <section class="ht-section" id="pair" aria-labelledby="pair-title">
+    <p class="ht-index">01 / 并列参照</p>
+    <h2 id="pair-title">为什么他与曾鸣地位对等</h2>
+    <div class="ht-body">
+      <p>认识这次 AI 变化，只看宏观容易悬空，只看工具容易迷失在细节里。我用两个人做对等参照：</p>
+      <div class="ht-compare">
+        <article class="ht-card">
+          <span class="ht-card-tag">宏观坐标 · 看十年</span>
+          <h3>曾鸣：当下，像极了 1993</h3>
+          <p>指出 AI 正处在类似 Web 浏览器普及前夜的关口——真正的爆发取决于「开发者构建门槛」与「使用者使用门槛」同时下降。</p>
+          <p class="ht-card-links"><a href="/ai-map/">进入曾鸣原文地图 →</a></p>
+        </article>
+        <article class="ht-card">
+          <span class="ht-card-tag">微观示范 · 干此刻</span>
+          <h3>Karpathy：Software Is Changing</h3>
+          <p>从「Software 2.0」到用自然语言驱动编程 Agent：当开发门槛降到对话级，一个人周末两小时就能把真实痛点变成线上系统。</p>
+          <p class="ht-card-links"><a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">读 HackerTube 说明 ↗</a><a href="/hackertube/">看本站实践 →</a></p>
+        </article>
+      </div>
+      <p class="ht-source">依据：曾鸣 2026 公开课《看十年》原文；Karpathy YC 演讲《Software Is Changing (Again)》及 HackerTube 发布说明。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="logic" aria-labelledby="logic-title">
+    <p class="ht-index">02 / 开发逻辑</p>
+    <h2 id="logic-title">一个周末项目里的四步方法</h2>
+    <div class="ht-body">
+      <p>在公开文章 <a href="https://karpathy.bearblog.dev/hacker-tube/" target="_blank" rel="noopener noreferrer">HackerTube</a> 里，Karpathy 记录了自己如何解决「打开 YouTube 全是算法推荐墙」这个具体不满。拆开看只有四步：</p>
+      <ol class="ht-ask-list">
+        <li><strong>不满意，就自己做：</strong>嫌平台默认推荐不适合自己，直接从 Hacker News 二十年的评论里筛出被技术人反复推荐的几千条视频。</li>
+        <li><strong>只跟 Agent 对话推进工程：</strong>前端、后端、部署与基础加固交给编程 Agent；人只处理申请 API 密钥、开服务器、买域名这类外部边界动作。</li>
+        <li><strong>按小时计算，不按月立项：</strong>过去需要排期数周的完整站点，从动手到上线大约只用了两小时。</li>
+        <li><strong>公开导出数据，让别人做自己的版本：</strong>把整理好的评论与视频数据集直接公开，鼓励读者交给自己的 Agent 做出个人化版本。</li>
+      </ol>
+      <blockquote>
+        <p>What else are we not thinking of.</p>
+      </blockquote>
+      <p class="ht-source">引用自 Karpathy《HackerTube》公开博文结尾。在我的读法里，这四步恰好印证了两侧门槛同时下降：只靠对话做完是开发门槛下降，无需注册打开即看是使用门槛下降。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="catalog" aria-labelledby="catalog-title">
+    <p class="ht-index">03 / 公开视频与播客索引</p>
+    <h2 id="catalog-title">已核对的 37 条精读目录</h2>
+    <div class="ht-body">
+      <p>在做 <a href="/hackertube/">HackerTube 个人版</a> 时，我最初只接了他的官方 YouTube 频道（17 条），核对后发现漏掉了他在个人官网单独列出的播客与外部演讲（20 条）。补齐并去重核验后，形成了下面这份固定的 37 条公开目录：</p>
+      <dl class="ht-facts">
+        <div><dt>总计条目</dt><dd>37 条（不含全网第三方剪辑与搬运）</dd></div>
+        <div><dt>官方频道</dt><dd>17 条 · <a href="https://www.youtube.com/@AndrejKarpathy/videos" target="_blank" rel="noopener noreferrer">@AndrejKarpathy ↗</a></dd></div>
+        <div><dt>官网精选演讲与播客</dt><dd>20 条 · <a href="https://karpathy.ai/" target="_blank" rel="noopener noreferrer">karpathy.ai Featured ↗</a></dd></div>
+        <div><dt>集中观看入口</dt><dd><a href="https://flychicken067.github.io/hackertube-personal/" target="_blank" rel="noopener noreferrer">HackerTube 个人放映室专区 ↗</a></dd></div>
+      </dl>
+
+      <details class="ht-details" open>
+        <summary>一、官方频道：大模型使用与从零手写系列（17 条）</summary>
+        <ol class="ht-video-list"><li><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">How I use LLMs</a><span class="ht-video-meta">官方频道 · 2:11:00</span></li><li><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener noreferrer">Deep Dive into LLMs like ChatGPT</a><span class="ht-video-meta">官方频道 · 3:31:00</span></li><li><a href="https://www.youtube.com/watch?v=l8pRSuU81PU" target="_blank" rel="noopener noreferrer">Let's reproduce GPT-2 (124M)</a><span class="ht-video-meta">官方频道 · 4:01:00</span></li><li><a href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" rel="noopener noreferrer">Let's build the GPT Tokenizer</a><span class="ht-video-meta">官方频道 · 2:13:00</span></li><li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener noreferrer">[1hr Talk] Intro to Large Language Models</a><span class="ht-video-meta">官方频道 · 59:00</span></li><li><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener noreferrer">Let's build GPT: from scratch, in code, spelled out.</a><span class="ht-video-meta">官方频道 · 1:56:00</span></li><li><a href="https://www.youtube.com/watch?v=t3YJ5hKiMQ0" target="_blank" rel="noopener noreferrer">Building makemore Part 5: Building a WaveNet</a><span class="ht-video-meta">官方频道 · 56:00</span></li><li><a href="https://www.youtube.com/watch?v=q8SA3rM6ckI" target="_blank" rel="noopener noreferrer">Building makemore Part 4: Becoming a Backprop Ninja</a><span class="ht-video-meta">官方频道 · 1:55:00</span></li><li><a href="https://www.youtube.com/watch?v=P6sfmUTpUmc" target="_blank" rel="noopener noreferrer">Building makemore Part 3: Activations &amp; Gradients, BatchNorm</a><span class="ht-video-meta">官方频道 · 1:55:00</span></li><li><a href="https://www.youtube.com/watch?v=TCH_1BHY58I" target="_blank" rel="noopener noreferrer">Building makemore Part 2: MLP</a><span class="ht-video-meta">官方频道 · 1:15:00</span></li><li><a href="https://www.youtube.com/watch?v=PaCmpygFfXo" target="_blank" rel="noopener noreferrer">The spelled-out intro to language modeling: building makemore</a><span class="ht-video-meta">官方频道 · 1:57:00</span></li><li><a href="https://www.youtube.com/watch?v=VMj-3S1tku0" target="_blank" rel="noopener noreferrer">The spelled-out intro to neural networks and backpropagation: building micrograd</a><span class="ht-video-meta">官方频道 · 2:25:00</span></li><li><a href="https://www.youtube.com/watch?v=kVpDARqZdrQ" target="_blank" rel="noopener noreferrer">Stable diffusion dreams of psychedelic faces</a><span class="ht-video-meta">官方频道 · 4:02</span></li><li><a href="https://www.youtube.com/watch?v=2oKjtvYslMY" target="_blank" rel="noopener noreferrer">Stable diffusion dreams of steampunk brains</a><span class="ht-video-meta">官方频道 · 19:00</span></li><li><a href="https://www.youtube.com/watch?v=sM9bozW295Q" target="_blank" rel="noopener noreferrer">Stable diffusion dreams of tattoos</a><span class="ht-video-meta">官方频道 · 1:46</span></li><li><a href="https://www.youtube.com/watch?v=vEnetcj_728" target="_blank" rel="noopener noreferrer">Stable diffusion dreams of &quot;blueberry spaghetti&quot; for one night</a><span class="ht-video-meta">官方频道 · 5:03</span></li><li><a href="https://www.youtube.com/watch?v=Jv1ayv-04H4" target="_blank" rel="noopener noreferrer">Stable diffusion dreams of steam punk neural networks</a><span class="ht-video-meta">官方频道 · 2:35</span></li></ol>
+      </details>
+
+      <details class="ht-details">
+        <summary>二、个人官网精选：外部演讲与深度播客（20 条）</summary>
+        <ol class="ht-video-list"><li><a href="https://www.youtube.com/watch?v=lXUZvyajciY" target="_blank" rel="noopener noreferrer">Andrej Karpathy — “We’re summoning ghosts, not building animals”</a><span class="ht-video-meta">Dwarkesh Patel · 2025</span></li><li><a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ" target="_blank" rel="noopener noreferrer">Andrej Karpathy: Software Is Changing (Again)</a><span class="ht-video-meta">Y Combinator · 2025</span></li><li><a href="https://www.youtube.com/watch?v=FH5wiwOyPX4&t=3246s" target="_blank" rel="noopener noreferrer">GPU MODE IRL 2024 Keynotes</a><span class="ht-video-meta">GPU MODE · 2024</span></li><li><a href="https://www.youtube.com/watch?v=hM_h0UA7upI" target="_blank" rel="noopener noreferrer">No Priors Ep. 80 | With Andrej Karpathy from OpenAI and Tesla</a><span class="ht-video-meta">No Priors · 2024</span></li><li><a href="https://www.youtube.com/watch?v=tsTeEkzO9xc&t=245s" target="_blank" rel="noopener noreferrer">Andrej Karpathy's Keynote &amp; Winner Pitches at UC Berkeley AI Hackathon 2024 Awards Ceremony</a><span class="ht-video-meta">Berkeley SkyDeck · 2024</span></li><li><a href="https://www.youtube.com/watch?v=bZQun8Y4L2A" target="_blank" rel="noopener noreferrer">State of GPT | BRK216HFS</a><span class="ht-video-meta">Microsoft Developer · 2023</span></li><li><a href="https://www.youtube.com/watch?v=cdiD-9MMpb0" target="_blank" rel="noopener noreferrer">Andrej Karpathy: Tesla AI, Self-Driving, Optimus, Aliens, and AGI | Lex Fridman Podcast #333</a><span class="ht-video-meta">Lex Fridman · 2022</span></li><li><a href="https://www.youtube.com/watch?v=PlLmdTcsAWU" target="_blank" rel="noopener noreferrer">Season 1 Ep.1 Andrej Karpathy on the visionary AI in Tesla's autonomous driving</a><span class="ht-video-meta">The Robot Brains Podcast · 2021</span></li><li><a href="https://www.youtube.com/watch?v=j0z4FweCy4M&t=2900s" target="_blank" rel="noopener noreferrer">Tesla AI Day 2021</a><span class="ht-video-meta">Tesla · 2021</span></li><li><a href="https://www.youtube.com/watch?v=g6bOwQdCJrc" target="_blank" rel="noopener noreferrer">[CVPR'21 WAD] Keynote - Andrej Karpathy, Tesla</a><span class="ht-video-meta">WAD at CVPR · 2021</span></li><li><a href="https://www.youtube.com/watch?v=hx7BXih7zx8" target="_blank" rel="noopener noreferrer">Andrej Karpathy - AI for Full-Self Driving at Tesla</a><span class="ht-video-meta">Matroid · 2020</span></li><li><a href="https://www.youtube.com/watch?v=Ucp0TTmvqOE&t=6678s" target="_blank" rel="noopener noreferrer">Tesla Autonomy Day</a><span class="ht-video-meta">Tesla · 2019</span></li><li><a href="https://www.youtube.com/watch?v=oBklltKXtDE" target="_blank" rel="noopener noreferrer">PyTorch at Tesla - Andrej Karpathy, Tesla</a><span class="ht-video-meta">PyTorch · 2019</span></li><li><a href="https://www.youtube.com/watch?v=y57wwucbXR8" target="_blank" rel="noopener noreferrer">Building the Software 2 0 Stack (Andrej Karpathy)</a><span class="ht-video-meta">Databricks · 2018</span></li><li><a href="https://www.youtube.com/watch?v=xxu4IqwKw0w" target="_blank" rel="noopener noreferrer">deeplearning.ai's Heroes of Deep Learning: Andrej Karpathy</a><span class="ht-video-meta">DeepLearningAI · 2017</span></li><li><a href="https://www.youtube.com/watch?v=tqrcjHuNdmQ" target="_blank" rel="noopener noreferrer">Deep RL Bootcamp Lecture 4B Policy Gradients Revisited</a><span class="ht-video-meta">AI Prism · 2017</span></li><li><a href="https://www.youtube.com/watch?v=u6aEYuemt0M" target="_blank" rel="noopener noreferrer">Deep Learning for Computer Vision (Andrej Karpathy, OpenAI)</a><span class="ht-video-meta">Lex Fridman · 2016</span></li><li><a href="https://www.youtube.com/watch?v=CYwK8bQprBY" target="_blank" rel="noopener noreferrer">Connecting Images with Natural Language</a><span class="ht-video-meta">ComputerVisionFoundation · 2016</span></li><li><a href="https://www.youtube.com/watch?v=qPcCk1V1JO8" target="_blank" rel="noopener noreferrer">Recurrent Neural Networks &amp; Long Short-Term Memory</a><span class="ht-video-meta">RE•WORK · 2016</span></li><li><a href="https://www.youtube.com/watch?v=8AnV7xAvpLQ&t=255s" target="_blank" rel="noopener noreferrer">GTC 2015: Teaching Deep Neural Networks, Introducing DIGITS DevBox (part 6)</a><span class="ht-video-meta">NVIDIA · 2015</span></li></ol>
+      </details>
+
+      <p class="ht-source">依据：2026-11-02 对照官方 YouTube 频道公开列表与 karpathy.ai 首页精选清单逐条核对；部分含起始秒数的演讲保留原始时间锚点。</p>
+    </div>
+  </section>
+
+  <section class="ht-section" id="action" aria-labelledby="action-title">
+    <p class="ht-index">04 / 本站行动</p>
+    <h2 id="action-title">不停留在转发文章，照着做一遍</h2>
+    <div class="ht-body">
+      <p>参照的价值，不在于替自己的网站借光，而在于拿它校准下一步行动：我不是计算机科班出身，但在 2026 年初跨过「让 AI 写代码并由自己负责验收」这道门槛后，直接照着 Karpathy 开放的数据集做出了自己的版本。</p>
+      <div class="ht-product-card">
+        <p class="ht-product-label">从参照走向行动</p>
+        <a class="ht-product-link" href="/hackertube/">阅读站内案例：HackerTube 个人版完整制作与核对记录 →</a>
+        <p>完整保留了原始任务书、6,454 条公开数据核查、漏掉 20 条播客后的返工，以及尚未验证的边界。</p>
+        <p class="ht-mini-links">
+          <a href="https://flychicken067.github.io/hackertube-personal/" target="_blank" rel="noopener noreferrer">打开线上放映室 ↗</a>
+          <a href="/east/journey/">看我的来路 →</a>
+          <a href="/ai-map/">曾鸣原文地图 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ht-footer">
+  <p>曾鸣与 Karpathy 并列为本站参照；事实有据处写实，个人解读与原文严格区分。</p>
+  <a href="/">返回个人站</a>
+</footer>
+</body>
+</html>
